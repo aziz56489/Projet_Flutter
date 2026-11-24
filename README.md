@@ -1,17 +1,44 @@
-# marcheetbudget
+# Marché & Budget
 
-A new Flutter project.
+Application Flutter pour suivre les prix moyens des produits sur les marchés de Bizerte et gérer son budget courses.
 
-## Getting Started
+## Jalon J1
 
-This project is a starting point for a Flutter application.
+### Structure du code
 
-A few resources to get you started if this is your first Flutter project:
+```
+lib/
+├── main.dart                     // MaterialApp, thème, écran d'accueil
+├── models/
+│   ├── produit.dart              // classe modèle Produit
+│   └── ligne_panier.dart         // ligne du panier (produit + quantité)
+├── data/
+│   ├── donnees_fictives.dart     // List<Produit> de 10 produits + panier d'exemple
+│   └── produit.json              // données prévues pour le J2
+└── screens/
+    ├── home_screen.dart          // Accueil
+    ├── market_price_screen.dart  // Liste des prix
+    ├── product_details.dart      // Détail d'un produit
+    ├── purchase_form_screen.dart // Formulaire « Nouvel achat »
+    └── basket_screen.dart        // Panier
+```
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+### Captures d'écran
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+| Accueil | Liste des prix | Détail | Formulaire | Panier |
+|---|---|---|---|---|
+| ![Accueil](captures/accueil.png) | ![Liste](captures/liste.png) | ![Détail](captures/detail.png) | ![Formulaire](captures/formulaire.png) | ![Panier](captures/panier.png) |
+
+### Schéma de navigation
+
+- Accueil → Prix du marché → Détail (produit touché) → Formulaire (produit pré-sélectionné)
+- Accueil → Mon panier → Détail (produit du panier)
+- Accueil → Mon panier → Formulaire (bouton +)
+- Accueil → Nouvel achat (Formulaire)
+
+### Répartition du travail
+
+| Membre | Écrans / fichiers |
+|---|---|
+| Bannour | /screens |
+| Sta | /models et /data |
