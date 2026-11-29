@@ -58,12 +58,7 @@ class DetailScreen extends StatelessWidget {
           FilledButton.icon(
             icon: const Icon(Icons.add_shopping_cart),
             label: const Text('Acheter ce produit'),
-            onPressed: () => Navigator.push(
-              context,
-              MaterialPageRoute(
-                builder: (_) => PurchaseFormScreen(produit: produit),
-              ),
-            ),
+            onPressed: () => ouvrirFormulaire(context, produit: produit),
           ),
         ],
       ),

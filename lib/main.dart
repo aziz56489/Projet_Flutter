@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import 'providers/panier_model.dart';
 import 'providers/produits_model.dart';
 import 'screens/home_screen.dart';
 import 'services/api_service.dart';
@@ -13,6 +14,7 @@ void main() {
           lazy: false,
           create: (_) => ProduitsModel(ApiService())..charger(),
         ),
+        ChangeNotifierProvider(create: (_) => PanierModel()..charger()),
       ],
       child: const MarcheEtBudgetApp(),
     ),
