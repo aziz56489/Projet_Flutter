@@ -18,6 +18,34 @@ class Produit {
     required this.dateMaj,
   });
 
+  factory Produit.fromJson(Map<String, dynamic> json) => Produit(
+    id: int.parse(json['id'].toString()),
+    nom: json['nom'] as String,
+    categorie: json['categorie'] as String,
+    marche: json['marche'] as String,
+    unite: json['unite'] as String,
+    prixMoyen: (json['prix_moyen_tnd'] as num).toDouble(),
+    dateMaj: json['date_maj'] as String,
+  );
+
+  Map<String, dynamic> toJson() => {
+    'id': id,
+    'nom': nom,
+    'categorie': categorie,
+    'marche': marche,
+    'unite': unite,
+    'prix_moyen_tnd': prixMoyen,
+    'date_maj': dateMaj,
+  };
+
+  @override
+  bool operator ==(Object other) => other is Produit && other.id == id;
+
+  @override
+  int get hashCode => id.hashCode;
+
+  String get photo => 'assets/images/$id.jpg';
+
   /// Prix formaté, ex. : "2.500 DT / kg"
   String get prixAffiche => '${prixMoyen.toStringAsFixed(3)} DT / $unite';
 }

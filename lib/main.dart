@@ -1,9 +1,22 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
+import 'providers/produits_model.dart';
 import 'screens/home_screen.dart';
+import 'services/api_service.dart';
 
 void main() {
-  runApp(const MarcheEtBudgetApp());
+  runApp(
+    MultiProvider(
+      providers: [
+        ChangeNotifierProvider(
+          lazy: false,
+          create: (_) => ProduitsModel(ApiService())..charger(),
+        ),
+      ],
+      child: const MarcheEtBudgetApp(),
+    ),
+  );
 }
 
 class MarcheEtBudgetApp extends StatelessWidget {
@@ -11,15 +24,16 @@ class MarcheEtBudgetApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final couleurs = ColorScheme.fromSeed(seedColor: Colors.green.shade700);
+
     return MaterialApp(
       title: 'Marché & Budget',
       debugShowCheckedModeBanner: false,
-      // Un seul thème pour toute l'application : mêmes couleurs partout.
       theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.green.shade700),
+        colorScheme: couleurs,
         appBarTheme: AppBarTheme(
-          backgroundColor: Colors.green.shade700,
-          foregroundColor: Colors.white,
+          backgroundColor: couleurs.primary,
+          foregroundColor: couleurs.onPrimary,
           centerTitle: true,
         ),
         inputDecorationTheme: const InputDecorationTheme(
