@@ -37,7 +37,7 @@ class _PurchaseFormScreenState extends State<PurchaseFormScreen> {
               labelText: 'Produit',
               prefixIcon: Icon(Icons.shopping_bag),
             ),
-            items: produitsFictifs
+            items: {?widget.produit, ...produitsFictifs}
                 .map((p) => DropdownMenuItem(value: p, child: Text(p.nom)))
                 .toList(),
             onChanged: (p) => setState(() => _produitChoisi = p),
@@ -81,9 +81,9 @@ class _PurchaseFormScreenState extends State<PurchaseFormScreen> {
             icon: const Icon(Icons.save),
             label: const Text("Enregistrer l'achat"),
             onPressed: () {
-              ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text('Achat enregistré')),
-              );
+              ScaffoldMessenger.of(
+                context,
+              ).showSnackBar(const SnackBar(content: Text('Achat enregistré')));
               Navigator.pop(context);
             },
           ),
