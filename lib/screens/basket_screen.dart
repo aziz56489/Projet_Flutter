@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../data/donnees_fictives.dart';
 import '../models/ligne_panier.dart';
-import 'product_details.dart';
+import 'detail_screen.dart';
 import 'purchase_form_screen.dart';
 
 /// Écran panier : liste des achats et total dépensé.
@@ -31,7 +31,7 @@ class BasketScreen extends StatelessWidget {
                   onTap: () => Navigator.push(
                     context,
                     MaterialPageRoute(
-                      builder: (_) => ProductDetailsScreen(produit: l.produit),
+                      builder: (_) => DetailScreen(produit: l.produit),
                     ),
                   ),
                 );

@@ -1,33 +1,31 @@
 import 'package:flutter/material.dart';
 
 import '../models/produit.dart';
+import '../widgets/en_tete.dart';
+import '../widgets/photo_produit.dart';
 import 'purchase_form_screen.dart';
 
-/// Écran détail : affiche le produit reçu dans le constructeur.
-class ProductDetailsScreen extends StatelessWidget {
+class DetailScreen extends StatelessWidget {
   final Produit produit;
 
-  const ProductDetailsScreen({super.key, required this.produit});
+  const DetailScreen({super.key, required this.produit});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text(produit.nom)),
+      appBar: enTete(context, titre: produit.nom),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          CircleAvatar(
-            radius: 40,
-            child: Text(produit.nom[0], style: const TextStyle(fontSize: 32)),
-          ),
+          PhotoProduit(produit: produit, hauteur: 220),
           const SizedBox(height: 12),
           Text(
             produit.prixAffiche,
             textAlign: TextAlign.center,
             style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                  color: Theme.of(context).colorScheme.primary,
-                  fontWeight: FontWeight.bold,
-                ),
+              color: Theme.of(context).colorScheme.primary,
+              fontWeight: FontWeight.bold,
+            ),
           ),
           const SizedBox(height: 16),
           Card(
@@ -60,7 +58,6 @@ class ProductDetailsScreen extends StatelessWidget {
           FilledButton.icon(
             icon: const Icon(Icons.add_shopping_cart),
             label: const Text('Acheter ce produit'),
-            // On transmet le même produit au formulaire.
             onPressed: () => Navigator.push(
               context,
               MaterialPageRoute(

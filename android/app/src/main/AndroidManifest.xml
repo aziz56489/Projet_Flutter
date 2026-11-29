@@ -1,6 +1,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Nécessaire pour lire l'API dans l'APK de release. -->
+    <uses-permission android:name="android.permission.INTERNET"/>
     <application
-        android:label="marcheetbudget"
+        android:label="Marché &amp; Budget"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity
