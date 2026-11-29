@@ -97,8 +97,15 @@ const List<Produit> produitsFictifs = [
 
 /// Panier d'exemple affiché sur l'écran Panier (pas de persistance au J1).
 final List<LignePanier> panierFictif = [
-  LignePanier(produit: produitsFictifs[0], quantite: 2),
-  LignePanier(produit: produitsFictifs[3], quantite: 1.5),
-  LignePanier(produit: produitsFictifs[5], quantite: 3),
-  LignePanier(produit: produitsFictifs[7], quantite: 4),
+  _achatFictif(produitsFictifs[0], 2),
+  _achatFictif(produitsFictifs[3], 1.5),
+  _achatFictif(produitsFictifs[5], 3),
+  _achatFictif(produitsFictifs[7], 4),
 ];
+
+LignePanier _achatFictif(Produit produit, double quantite) => LignePanier(
+  produit: produit,
+  quantite: quantite,
+  prixPaye: produit.prixMoyen,
+  marche: produit.marche,
+);

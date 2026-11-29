@@ -8,6 +8,7 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:marcheetbudget/config/api_config.dart';
 import 'package:marcheetbudget/main.dart';
+import 'package:marcheetbudget/providers/panier_model.dart';
 import 'package:marcheetbudget/providers/produits_model.dart';
 import 'package:marcheetbudget/services/api_service.dart';
 import 'package:provider/provider.dart';
@@ -36,6 +37,7 @@ Future<void> lancer(
           lazy: false,
           create: (_) => ProduitsModel(ApiService(client: client))..charger(),
         ),
+        ChangeNotifierProvider(create: (_) => PanierModel()..charger()),
       ],
       child: const MarcheEtBudgetApp(),
     ),
