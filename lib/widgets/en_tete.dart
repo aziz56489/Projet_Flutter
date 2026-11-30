@@ -13,7 +13,7 @@ AppBar enTete(
   return AppBar(
     title: Text(titre),
     actions: actions,
-    bottom: etat.erreur == null
+    bottom: etat.erreur == null && !etat.depuisCache
         ? null
         : PreferredSize(
             preferredSize: const Size.fromHeight(32),

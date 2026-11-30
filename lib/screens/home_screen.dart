@@ -5,10 +5,12 @@ import '../providers/panier_model.dart';
 import '../providers/produits_model.dart';
 import '../widgets/en_tete.dart';
 import '../widgets/etat_chargement.dart';
+import '../widgets/filtre_categories.dart';
 import '../widgets/produit_card.dart';
 import 'basket_screen.dart';
 import 'dashboard_screen.dart';
 import 'market_price_screen.dart';
+import 'product_form_screen.dart';
 import 'purchase_form_screen.dart';
 
 /// Écran d'accueil : les produits en grille et le résumé du budget.
@@ -25,6 +27,7 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget _construireAccueil() {
     final etat = context.watch<ProduitsModel>();
     final panier = context.watch<PanierModel>();
+    final produits = etat.produitsFiltres;
 
     return Scaffold(
       appBar: enTete(
@@ -38,6 +41,11 @@ class _HomeScreenState extends State<HomeScreen> {
               context,
               MaterialPageRoute(builder: (_) => const MarketPriceScreen()),
             ),
+          ),
+          IconButton(
+            tooltip: 'Nouveau produit',
+            icon: const Icon(Icons.add_box_outlined),
+            onPressed: () => ouvrirFormulaireProduit(context),
           ),
           IconButton(
             tooltip: 'Nouvel achat',
@@ -56,8 +64,9 @@ class _HomeScreenState extends State<HomeScreen> {
               style: Theme.of(context).textTheme.titleMedium,
             ),
           ),
+          if (produits.isNotEmpty) FiltreCategories(etat: etat),
           Expanded(
-            child: etat.produits.isEmpty
+            child: produits.isEmpty
                 ? EtatChargement(etat: etat)
                 : GridView.builder(
                     padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
@@ -68,9 +77,8 @@ class _HomeScreenState extends State<HomeScreen> {
                           crossAxisSpacing: 8,
                           mainAxisSpacing: 8,
                         ),
-                    itemCount: etat.produits.length,
-                    itemBuilder: (_, i) =>
-                        ProduitCard(produit: etat.produits[i]),
+                    itemCount: produits.length,
+                    itemBuilder: (_, i) => ProduitCard(produit: produits[i]),
                   ),
           ),
         ],

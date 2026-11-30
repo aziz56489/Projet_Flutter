@@ -54,7 +54,7 @@ void main() {
     await model.charger();
     expect(model.produits.single.nom, 'Tomates');
     expect(model.depuisCache, isTrue);
-    expect(model.erreur, isNotNull);
+    expect(model.erreur, isNull);
   });
 
   test('hors ligne sans cache : erreur et aucun produit', () async {

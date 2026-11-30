@@ -6,12 +6,11 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../models/ligne_panier.dart';
 
 class PanierModel extends ChangeNotifier {
-  static const _cle = 'panier';
+  static const _cle = 'panier_lignes';
   static const _cleBudget = 'budget';
 
   final List<LignePanier> _lignes = [];
   double? _budget;
-  bool _ferme = false;
   Future<void>? _lecture;
 
   List<LignePanier> get lignes => List.unmodifiable(_lignes);
@@ -38,6 +37,23 @@ class PanierModel extends ChangeNotifier {
 
   Future<void> charger() => _lecture ??= _lire();
 
+  Future<void> _lire() async {
+    final prefs = await SharedPreferences.getInstance();
+    _budget ??= prefs.getDouble(_cleBudget);
+    try {
+      final textes = prefs.getStringList(_cle) ?? <String>[];
+      final lues = textes
+          .map(
+            (t) => LignePanier.fromJson(jsonDecode(t) as Map<String, dynamic>),
+          )
+          .toList();
+      _lignes.insertAll(0, lues);
+    } catch (e) {
+      debugPrint('Panier sauvegardé illisible : $e');
+    }
+    notifyListeners();
+  }
+
   Future<void> definirBudget(double montant) {
     _budget = montant;
     notifyListeners();
@@ -56,40 +72,11 @@ class PanierModel extends ChangeNotifier {
     return _sauvegarder();
   }
 
-  @override
-  void dispose() {
-    _ferme = true;
-    super.dispose();
-  }
-
-  Future<void> _lire() async {
-    final prefs = await SharedPreferences.getInstance();
-    final budget = prefs.get(_cleBudget);
-    if (budget is double && budget > 0) _budget ??= budget;
-
-    final texte = prefs.get(_cle);
-    if (texte is String) {
-      try {
-        final lues = (jsonDecode(texte) as List)
-            .map((e) => LignePanier.fromJson(e as Map<String, dynamic>))
-            .toList();
-        _lignes.insertAll(0, lues);
-      } on FormatException {
-        debugPrint('Panier sauvegardé illisible');
-      } on TypeError {
-        debugPrint('Panier sauvegardé illisible');
-      }
-    }
-    if (!_ferme) notifyListeners();
-  }
-
   Future<void> _sauvegarder() async {
-    await charger();
+    await charger(); // ne pas écraser un panier pas encore lu
     final prefs = await SharedPreferences.getInstance();
-    await prefs.setString(
-      _cle,
-      jsonEncode(_lignes.map((l) => l.toJson()).toList()),
-    );
+    final textes = _lignes.map((l) => jsonEncode(l.toJson())).toList();
+    await prefs.setStringList(_cle, textes);
     final budget = _budget;
     if (budget != null) await prefs.setDouble(_cleBudget, budget);
   }
